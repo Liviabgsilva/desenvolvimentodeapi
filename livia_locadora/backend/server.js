@@ -1,17 +1,22 @@
 import express from 'express';
+import dotenv from 'dotenv';
+import filmesRoute from './src/routes/filmes.route.js';
+
+// Inicializa as variáveis de ambiente do .env
+dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Middleware para o servidor entender JSON
 app.use(express.json());
 
-// Rota inicial de teste
+// Liga as rotas desacopladas à rota /api
+app.use('/api', filmesRoute);
+
 app.get('/', (req, res) => {
-    res.send('Servidor da Locadora rodando adequadamente com ES Modules!');
+    res.send('Servidor Conectado ao Banco PostgreSQL com Sucesso!');
 });
 
-// Inicialização do servidor
 app.listen(PORT, () => {
     console.log(`Servidor rodando com sucesso na porta ${PORT}`);
 });
